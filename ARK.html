@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Sports Arcade Lounge Setup by ABDULLAH GULZAR</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --neon-1:#00e5ff; --neon-2:#8a2be2; --neon-3:#00ff85; --bg-dark:#0a0b0f; --card:#121420; --muted:#a9b0be;
+    }
+    html, body { background: var(--bg-dark); color: #e7eefc; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .brand { font-family: Orbitron, Inter, sans-serif; letter-spacing: .5px; }
+
+    /* Animated gradient stripe background */
+    .hero {
+      position: relative;
+      background: radial-gradient(1200px 500px at 10% -10%, rgba(0,229,255,.18), transparent),
+                  radial-gradient(900px 400px at 90% 10%, rgba(138,43,226,.15), transparent),
+                  radial-gradient(1200px 600px at 50% 120%, rgba(0,255,133,.12), transparent);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .scanlines::before{
+      content:""; position:absolute; inset:0; background: repeating-linear-gradient( to bottom, rgba(255,255,255,.04), rgba(255,255,255,.04) 1px, transparent 1px, transparent 3px ); pointer-events:none; mix-blend-mode:soft-light;
+    }
+    .glow { text-shadow: 0 0 10px rgba(0,229,255,.7), 0 0 30px rgba(138,43,226,.5); }
+    .neon-btn { box-shadow: 0 0 12px rgba(0,229,255,.6), inset 0 0 10px rgba(0,229,255,.4); border:1px solid rgba(0,229,255,.3); }
+
+    .section { padding: 70px 0; }
+
+    .card-dark { background: var(--card); border: 1px solid rgba(255,255,255,.06); }
+    .card-dark .card-header { background: transparent; border-bottom: 1px solid rgba(255,255,255,.06); }
+
+    .games-grid .game { background: linear-gradient(135deg, rgba(0,229,255,.05), rgba(138,43,226,.05)); border:1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 18px; height: 100%; display:flex; flex-direction:column; gap:10px; }
+    .badge-neon { background: linear-gradient(90deg, rgba(0,229,255,.2), rgba(138,43,226,.2)); border:1px solid rgba(255,255,255,.12); }
+
+    .table-dark th, .table-dark td { vertical-align: middle; }
+
+    .divider { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); margin: 24px 0; }
+
+    .footer { border-top: 1px solid rgba(255,255,255,.06); }
+
+    .form-range::-webkit-slider-thumb{ background: var(--neon-1); }
+    .form-range::-moz-range-thumb{ background: var(--neon-1); }
+  </style>
+</head>
+<body>
+  
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top" style="background: rgba(6,7,10,.9)!important;">
+    <div class="container">
+      <a class="navbar-brand brand fw-bold" href="#"><i class="bi bi-controller"></i> The Sports Arcade Lounge Setup</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#book">Book</a></li>
+          <li class="nav-item"><a class="nav-link" href="#games">Games</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><button class="btn btn-outline-info btn-sm ms-lg-2" id="adminBtn"><i class="bi bi-shield-lock"></i> Admin</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <header class="hero scanlines py-5">
+    <div class="container py-5 text-center">
+      <h1 class="display-5 brand fw-bold glow">Level Up Your Playtime</h1>
+      <p class="lead text-light-50">Premium PCs • Consoles • Parties • Tournaments</p>
+      <div class="d-flex gap-2 justify-content-center mt-3">
+        <a href="#book" class="btn btn-info neon-btn"><i class="bi bi-calendar2-plus"></i> Book a Slot</a>
+        <a href="#pricing" class="btn btn-outline-light"><i class="bi bi-cash-coin"></i> See Prices</a>
+      </div>
+    </div>
+  </header>
+
+  
+  <section id="book" class="section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card card-dark">
+            <div class="card-header d-flex align-items-center justify-content-between">
+              <h5 class="mb-0"><i class="bi bi-joystick"></i> Book Your Game Time</h5>
+              <span class="badge rounded-pill badge-neon text-info-emphasis">Fast • Simple • Secure</span>
+            </div>
+            <div class="card-body">
+              <form id="bookingForm" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="name" placeholder="e.g., Ali Khan" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone (WhatsApp)</label>
+                  <input type="tel" class="form-control" id="phone" placeholder="03xx-xxxxxxx" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email (optional)</label>
+                  <input type="email" class="form-control" id="email" placeholder="you@example.com">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Platform</label>
+                  <select class="form-select" id="platform">
+                    <option>High-End PC</option>
+                    <option>Console (PS/Xbox)</option>
+                    <option>Racing Rig</option>
+                    <option>VR Station</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Start Time</label>
+                  <input type="datetime-local" class="form-control" id="startTime" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Hours <span class="text-muted" id="hoursVal">1</span>h</label>
+                  <input type="range" class="form-range" min="1" max="12" step="1" id="hours" value="1">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Notes</label>
+                  <textarea class="form-control" id="notes" rows="2" placeholder="Tournament/team, extra gear, snacks…"></textarea>
+                </div>
+
+                <div class="col-12">
+                  <div class="p-3 rounded-3" style="background:rgba(0,229,255,.08); border:1px solid rgba(255,255,255,.1)">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                      <div>
+                        <div class="small text-muted">Estimated Total</div>
+                        <div class="h4 mb-0" id="estTotal">PKR 0</div>
+                        <div class="text-success small" id="discountNote" style="display:none"></div>
+                      </div>
+                      <button type="submit" class="btn btn-info btn-lg neon-btn">
+                        <i class="bi bi-lightning-charge"></i> Confirm Booking
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card card-dark h-100">
+            <div class="card-header"><i class="bi bi-cash-coin"></i> Price Calculator</div>
+            <div class="card-body">
+              <p class="text-muted small mb-2">Base Rate (per hour): <span class="fw-bold" id="currentRate">PKR 500</span></p>
+              <ul class="small text-muted mb-3">
+                <li>3–4 hours: 5% off</li>
+                <li>5–7 hours: 10% off</li>
+                <li>8–12 hours: 15% off</li>
+              </ul>
+              <div class="input-group mb-3">
+                <span class="input-group-text">Hours</span>
+                <input type="number" class="form-control" id="calcHours" value="2" min="1" max="12">
+                <button class="btn btn-outline-info" id="calcBtn"><i class="bi bi-calculator"></i> Calculate</button>
+              </div>
+              <div class="h5" id="calcOut">PKR 0</div>
+              <div class="small text-success" id="calcDiscount"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="games" class="section">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h3 class="brand mb-0"><i class="bi bi-grid-3x3-gap"></i> Featured Games (20)</h3>
+        <span class="badge rounded-pill badge-neon">Catalogue • No images</span>
+      </div>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 games-grid" id="gamesGrid"></div>
+    </div>
+  </section>
+
+  
+  <section id="pricing" class="section pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-dark h-100">
+            <div class="card-header text-info"><i class="bi bi-rocket"></i> Starter</div>
+            <div class="card-body">
+              <h2 class="brand">1 Hour</h2>
+              <p class="text-muted">Warm up session, solo practice.</p>
+              <div class="divider"></div>
+              <div>Weekdays only • 1 PC/Console</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-dark h-100 border-info">
+            <div class="card-header text-info"><i class="bi bi-stars"></i> Pro</div>
+            <div class="card-body">
+              <h2 class="brand">3 Hours</h2>
+              <p class="text-muted">Team scrims or story mode binge.</p>
+              <div class="divider"></div>
+              <div>5% off auto-applied</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-dark h-100">
+            <div class="card-header text-info"><i class="bi bi-trophy"></i> Marathon</div>
+            <div class="card-body">
+              <h2 class="brand">8 Hours</h2>
+              <p class="text-muted">LAN party or full-day grind.</p>
+              <div class="divider"></div>
+              <div>15% off auto-applied</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="faq" class="section pt-0">
+    <div class="container">
+      <h3 class="brand mb-3"><i class="bi bi-question-circle"></i> FAQ</h3>
+      <div class="accordion" id="faqAcc">
+        <div class="accordion-item card-dark">
+          <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">Can I walk in without booking?</button></h2>
+          <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body">Yes, walk-ins are welcome subject to availability. Booking guarantees your slot.</div></div>
+        </div>
+        <div class="accordion-item card-dark">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">What about snacks & drinks?</button></h2>
+          <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Light snacks and drinks are available. Outside food is allowed for parties.</div></div>
+        </div>
+        <div class="accordion-item card-dark">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3">Do you host tournaments?</button></h2>
+          <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Yes! Follow our socials for schedules or ask staff to host your event.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="admin" class="section" style="display:none;">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h3 class="brand mb-0"><i class="bi bi-shield-lock"></i> Admin Panel</h3>
+        <div class="d-flex gap-2">
+          <div class="input-group input-group-sm" style="width:230px">
+            <span class="input-group-text">Hourly Rate</span>
+            <input type="number" class="form-control" id="rateInput" min="100" step="50">
+            <button class="btn btn-outline-info" id="saveRate"><i class="bi bi-save2"></i></button>
+          </div>
+          <button class="btn btn-outline-light btn-sm" id="exportCsv"><i class="bi bi-filetype-csv"></i> Export CSV</button>
+          <button class="btn btn-outline-danger btn-sm" id="clearAll"><i class="bi bi-trash3"></i> Clear All</button>
+        </div>
+      </div>
+      <div class="card card-dark">
+        <div class="card-body table-responsive">
+          <table class="table table-dark table-striped align-middle mb-0" id="bookingsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Platform</th>
+                <th>Start</th>
+                <th>Hours</th>
+                <th>Total (PKR)</th>
+                <th>Paid</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer text-center py-4 mt-5">
+    <div class="container small text-muted">© <span id="year"></span> The Sports Arcade Lounge Setup — All rights reserved.</div>
+  </footer>
+
+  
+  <div class="modal fade" id="pinModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-dark">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-key"></i> Enter Admin PIN</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="password" id="pinInput" class="form-control" placeholder="Default: 1234">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-info" id="pinSubmit">Unlock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+    <div id="toast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Saved!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Helpers ----------
+    const $ = (q) => document.querySelector(q);
+    const $$ = (q) => document.querySelectorAll(q);
+    const toastEl = $('#toast');
+    const toast = new bootstrap.Toast(toastEl, { delay: 2200 });
+    const notify = (msg) => { $('#toastBody').textContent = msg; toast.show(); };
+
+    const STORAGE_KEY = 'arcade_bookings_v1';
+    const RATE_KEY = 'arcade_rate_v1';
+    const PIN_KEY = 'arcade_pin_v1';
+
+    const defaultGames = [
+      'Valorant','PUBG','Fortnite','Apex Legends','CS2','Rocket League','FIFA','NBA 2K','Forza Horizon','Need for Speed',
+      'GTA V','Minecraft','Roblox','DOTA 2','League of Legends','Overwatch','Mortal Kombat','Tekken','Call of Duty','Elden Ring'
+    ];
+
+    const getRate = () => Number(localStorage.getItem(RATE_KEY) || 500);
+    const setRate = (val) => localStorage.setItem(RATE_KEY, String(val));
+
+    const getPIN = () => localStorage.getItem(PIN_KEY) || '1234';
+    const setPIN = (val) => localStorage.setItem(PIN_KEY, String(val));
+
+    const loadBookings = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const saveBookings = (list) => localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+    const fmtPKR = (n) => 'PKR ' + n.toLocaleString('en-PK');
+
+    function computeTotal(hours, rate){
+      let discount = 0;
+      if(hours >= 8) discount = 0.15; else if(hours >=5) discount = 0.10; else if(hours >=3) discount = 0.05;
+      const subtotal = hours * rate;
+      const total = Math.round(subtotal * (1 - discount));
+      return { total, discount };
+    }
+
+    function renderGames(){
+      const grid = $('#gamesGrid');
+      grid.innerHTML = '';
+      defaultGames.forEach((name, i)=>{
+        const div = document.createElement('div');
+        div.className = 'col';
+        div.innerHTML = `
+          <div class="game">
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="badge bg-dark">#${String(i+1).padStart(2,'0')}</span>
+              <span class="badge badge-neon">Available</span>
+            </div>
+            <div class="flex-grow-1 d-flex align-items-center">
+              <h6 class="mb-0 brand">${name}</h6>
+            </div>
+          </div>`;
+        grid.appendChild(div);
+      });
+    }
+
+    function renderBookings(){
+      const tbody = document.querySelector('#bookingsTable tbody');
+      const list = loadBookings();
+      tbody.innerHTML = '';
+      list.forEach((b, idx)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx+1}</td>
+          <td>${b.name}</td>
+          <td>${b.phone}</td>
+          <td>${b.platform}</td>
+          <td><span class="small text-muted">${new Date(b.startTime).toLocaleString()}</span></td>
+          <td>${b.hours}</td>
+          <td>${b.total}</td>
+          <td>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" ${b.paid? 'checked':''} data-idx="${idx}" name="paidSwitch">
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-danger" data-idx="${idx}" name="deleteBtn"><i class="bi bi-x-lg"></i></button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportCSV(){
+      const rows = [['Name','Phone','Email','Platform','StartTime','Hours','Total(PKR)','Paid']];
+      loadBookings().forEach(b=> rows.push([b.name,b.phone,b.email,b.platform,b.startTime,b.hours,b.total,b.paid?'Yes':'No']));
+      const csv = rows.map(r=> r.map(x=>`"${String(x).replaceAll('"','\"')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'bookings.csv'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ---------- Events & Init ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      // year
+      $('#year').textContent = new Date().getFullYear();
+
+      // games
+      renderGames();
+
+      // rate
+      $('#currentRate').textContent = fmtPKR(getRate());
+
+      // hours live label + estimate
+      const hoursInput = $('#hours');
+      const hoursVal = $('#hoursVal');
+      const estTotal = $('#estTotal');
+      const discountNote = $('#discountNote');
+
+      function updateEstimate(){
+        const h = Number(hoursInput.value);
+        hoursVal.textContent = h;
+        const {total, discount} = computeTotal(h, getRate());
+        estTotal.textContent = fmtPKR(total);
+        if(discount>0){
+          discountNote.style.display = 'block';
+          discountNote.textContent = Math.round(discount*100) + '% discount applied';
+        } else {
+          discountNote.style.display = 'none';
+        }
+      }
+      hoursInput.addEventListener('input', updateEstimate);
+      updateEstimate();
+
+      // calculator
+      $('#calcBtn').addEventListener('click', ()=>{
+        const h = Math.max(1, Math.min(12, Number($('#calcHours').value || 1)));
+        const {total, discount} = computeTotal(h, getRate());
+        $('#calcOut').textContent = fmtPKR(total);
+        $('#calcDiscount').textContent = discount>0 ? (Math.round(discount*100)+"% off applied") : '';
+      });
+
+      // booking submit
+      $('#bookingForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const b = {
+          id: crypto.randomUUID(),
+          name: $('#name').value.trim(),
+          phone: $('#phone').value.trim(),
+          email: $('#email').value.trim(),
+          platform: $('#platform').value,
+          startTime: $('#startTime').value,
+          hours: Number($('#hours').value),
+          total: computeTotal(Number($('#hours').value), getRate()).total,
+          paid: false,
+          notes: $('#notes').value.trim()
+        };
+        if(!b.name || !b.phone || !b.startTime){
+          notify('Please fill all required fields.');
+          return;
+        }
+        const list = loadBookings();
+        list.push(b); saveBookings(list);
+        renderBookings();
+        notify('Booking saved ✅');
+        e.target.reset();
+        updateEstimate();
+      });
+
+      // admin
+      const pinModal = new bootstrap.Modal('#pinModal');
+      $('#adminBtn').addEventListener('click', ()=>{ $('#pinInput').value=''; pinModal.show(); });
+      $('#pinSubmit').addEventListener('click', ()=>{
+        if($('#pinInput').value === getPIN()){
+          pinModal.hide();
+          $('#admin').style.display = '';
+          renderBookings();
+          $('#rateInput').value = getRate();
+          notify('Admin unlocked');
+          document.location.hash = '#admin';
+        } else {
+          notify('Wrong PIN');
+        }
+      });
+
+      // admin actions
+      $('#saveRate').addEventListener('click', ()=>{
+        const v = Math.max(100, Number($('#rateInput').value||500));
+        setRate(v);
+        $('#currentRate').textContent = fmtPKR(v);
+        notify('Hourly rate updated');
+      });
+
+      $('#exportCsv').addEventListener('click', exportCSV);
+
+      $('#clearAll').addEventListener('click', ()=>{
+        if(confirm('Delete all bookings?')){ saveBookings([]); renderBookings(); notify('All bookings cleared'); }
+      });
+
+      // table interactions (delegate)
+      document.body.addEventListener('click', (e)=>{
+        if(e.target.closest('[name="deleteBtn"]')){
+          const idx = Number(e.target.closest('[name="deleteBtn"]').dataset.idx);
+          const list = loadBookings();
+          list.splice(idx,1); saveBookings(list); renderBookings(); notify('Booking deleted');
+        }
+      });
+
+      document.body.addEventListener('change', (e)=>{
+        if(e.target.name === 'paidSwitch'){
+          const idx = Number(e.target.dataset.idx);
+          const list = loadBookings();
+          list[idx].paid = e.target.checked; saveBookings(list); notify('Payment status updated');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
